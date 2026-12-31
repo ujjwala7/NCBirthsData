@@ -1,0 +1,165 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA ncbirths;
+4          infile datalines dlm='|' firstobs=2;
+5          length mature $11 premie $9 marital $11
+6               lowbirthweight $11 gender $11 habit $11 whitemom $11;
+7          INPUT fage mage mature$ weeks premie$ visits marital$ gained weight lowbirthweight$
+8          gender$ habit$ whitemom$;
+9          if premie= 'full term' then premie=0;
+10         else premie=1;if premie= 0 then n_premie=0;
+11         else if premie= 1 then n_premie=1;if lowbirthweight= 'not low' then lowbirthweight=0;
+12         else if lowbirthweight='low' then lowbirthweight=1;if lowbirthweight= 0 then n_lbw=0;
+13         else if lowbirthweight=1 then n_lbw=1;p_or_lbw = n_premie + n_lbw;
+14         datalines;
+76         ;
+77         run;data ncbirths;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      10:18   11:9   12:55   13:9
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      9:36   10:13   11:84   12:50
+
+NOTE: The data set WORK.NCBIRTHS has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78            set ncbirths;
+79            array char_vars{*} $ _character_;
+80            do i = 1 to dim(char_vars);
+81               if char_vars{i} = 'NA' then
+82               char_vars{i}=' ';
+83            end;
+84            drop i;
+85         run;* There are premie babies that are not LBW ;
+
+NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.
+NOTE: The data set WORK.NCBIRTHS has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+86         data premie_not_LBW;
+87         set ncbirths;
+88         where premie ne lowbirthweight;
+89         run;* EDA;
+
+NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.
+      WHERE premie not = lowbirthweight;
+NOTE: The data set WORK.PREMIE_NOT_LBW has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90         PROC SGPlot DATA=ncbirths;
+91         	TITLE "Premie or LBW: Marital Status";
+92         	vbar marital/ group=p_or_lbw groupdisplay=cluster;
+93         RUN;PROC SGPlot DATA=ncbirths;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+94         	TITLE "Premie or LBW: Infant's Gender";
+95         	vbar gender/ group=p_or_lbw groupdisplay=cluster;
+96         RUN;PROC SGPlot DATA=ncbirths;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+97         	TITLE "Premie or LBW: Mom's Race";
+98         	vbar whitemom/ group=p_or_lbw groupdisplay=cluster;
+99         RUN;PROC SGPlot DATA=ncbirths;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+100        	TITLE "Premie or LBW: Smoking Habit";
+101        	vbar habit/ group=p_or_lbw groupdisplay=cluster;
+102        RUN;PROC SGPlot DATA=ncbirths;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+103        	TITLE "Premie or LBW: Mother's Age";
+104        	vbox mage/ group=p_or_lbw groupdisplay=cluster;
+105        RUN;PROC SGPlot DATA=ncbirths;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+106        	TITLE "Premie or LBW: Number of Hospital Visits";
+107        	vbox visits/ group=p_or_lbw groupdisplay=cluster;
+108        RUN;* Cumulative Logit ;* Main Effects;* Simplest model with highest Chi-Sq score under best subset selection;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+109        title "Cumulative logit: Best Model";
+110        proc logistic data=ncbirths;
+111        class p_or_lbw marital whitemom/param=ref;
+112        model p_or_lbw = mage visits marital whitemom
+113        /link=clogit aggregate scale=none lackfit;
+114        output out=prb predprobs=I;
+115        run;title "Main Effects Stepwise Selection";
+NOTE: PROC LOGISTIC is fitting the cumulative logit model. The probabilities modeled are summed over the responses having the lower Ordered Values in the Response Profile table. Use the response variable option DESCENDING if you want to reverse the assignment of Ordered Values to the response levels.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.PRB has 60 observations and 21 variables.
+NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116        proc logistic data=ncbirths;
+117        class p_or_lbw marital habit whitemom gender/param=ref;
+118        model p_or_lbw = mage visits marital gender habit whitemom
+119        /link=clogit aggregate scale=none selection= stepwise lackfit;
+120        output out=prb predprobs=I;
+121        run;* Interaction effects - Do not seem to improve AIC;
+NOTE: PROC LOGISTIC is fitting the cumulative logit model. The probabilities modeled are summed over the responses having the lower Ordered Values in the Response Profile table. Use the response variable option DESCENDING if you want to reverse the assignment of Ordered Values to the response levels.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 0.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 1.
+NOTE: The data set WORK.PRB has 60 observations and 21 variables.
+NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+122        title "Interaction effects: cumulative logit";
+123        proc logistic data=ncbirths;
+124        class p_or_lbw marital habit whitemom gender/param=ref;
+125        effect V = collection(marital habit whitemom gender);
+126        effect W = collection(mage visits);
+127        model p_or_lbw = V | W
+128        /link=clogit aggregate scale=none selection=backward lackfit;
+129        output out=prb predprobs=I;
+130        run;
+NOTE: PROC LOGISTIC is fitting the cumulative logit model. The probabilities modeled are summed over the responses having the lower Ordered Values in the Response Profile table. Use the response variable option DESCENDING if you want to reverse the assignment of Ordered Values to the response levels.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 0.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 2.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 3.
+NOTE: The data set WORK.PRB has 60 observations and 21 variables.
+NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
