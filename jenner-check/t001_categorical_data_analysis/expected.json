@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T08:18:04.230798Z",
+  "_captured_run_id": "r_0ef3ba8f9ece45c48ae7b00e26a419d9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC LOGISTIC is fitting the cumulative logit model.",
+    "NOTE: There were 60 observations read from the data set WORK.NCBIRTHS.",
+    "NOTE: PROCEDURE SGPLOT used (Total process time):",
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

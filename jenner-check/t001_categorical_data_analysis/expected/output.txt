@@ -1,0 +1,535 @@
+                                              Cumulative logit: Best Model       08:17 Thursday, December 31, 2026     1
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.NCBIRTHS   
+                                      Response Variable          p_or_lbw        
+                                      Number of Response Levels  3               
+                                      Model                      cumulative logit
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                    Response Profile      
+
+                                              Ordered                Total
+                                                Value  p_or_lbw  Frequency
+
+                                                    1         0         21
+                                                    2         1         32
+                                                    3         2          7
+
+                           Probabilities modeled are cumulated over the lower Ordered Values.
+
+
+                                                Class Level Information      
+
+                                                                    Design
+                                          Class     Value         Variables
+                                          --------  -----------  -----  -----
+                                          p_or_lbw  0                1      0
+                                                    1                0      1
+                                                    2                0      0
+                                   
+                                          marital   married          1       
+                                                    not married      0       
+                                   
+                                          whitemom  not white        1       
+                                                    white            0       
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                    Score Test for the Proportional Odds Assumption
+
+                                    Chi-Square     DF  Pr > ChiSq
+                                    ----------  -----  ----------
+                                        8.6398      4      0.0708
+
+
+                                    Deviance and Pearson Goodness-of-Fit Statistics 
+
+                                    Criterion     Value     DF  Value/DF  Pr > ChiSq
+                                    ---------  --------  -----  --------  ----------
+                                    Deviance   112.9335    114    0.9906      0.5106
+                                    Pearson    127.1776    114    1.1156      0.1881
+
+                                             Number of unique profiles: 60
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          118.402     124.933
+                                            SC           122.590     137.500
+                                            -2 Log L     114.402     112.933
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      1.4681      4      0.8323
+                                    Score                 1.4509      4      0.8353
+                                    Wald                  1.4500      4      0.8355
+
+
+                                              Type 3 Analysis of Effects       
+
+                                                               Wald            
+                                        Effect       DF  Chi-Square  Pr > ChiSq
+                                        --------  -----  ----------  ----------
+                                        mage          1      0.1082      0.7422
+                                        visits        1      0.1048      0.7461
+                                        marital       1      1.1221      0.2895
+                                        whitemom      1      0.1485      0.7000
+
+
+                                       Analysis of Maximum Likelihood Estimates                
+
+                                                               Standard        Wald            
+                        Parameter                DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                        ---------  ---------  -----  --------  --------  ----------  ----------
+                        Intercept  0              1   -0.6817    1.1201      0.3704      0.5428
+                        Intercept  1              1    2.0081    1.1569      3.0129      0.0826
+                        mage                      1    0.0106    0.0323      0.1082      0.7422
+                        visits                    1    0.0182    0.0563      0.1048      0.7461
+                        marital    married        1   -0.5441    0.5136      1.1221      0.2895
+                        whitemom   not white      1   -0.1964    0.5098      0.1485      0.7000
+
+
+                                                  Odds Ratio Estimates                    
+
+                                                                  Point      95% Wald
+                              Effect                           Estimate  Confidence Limits
+                              -------------------------------  --------  --------  -------
+                              mage                                1.011     0.949    1.077
+                              visits                              1.018     0.912    1.137
+                              marital  married vs not married     0.580     0.212    1.588
+                              whitemom not white vs white         0.822     0.303    2.231
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   56.2  Somers' D  0.133
+                             Percent Discordant   42.9  Gamma      0.135
+                             Percent Tied          1.0  Tau-a      0.079
+                             Pairs                1043  c          0.567
+
+
+                                       Partition for the Hosmer and Lemeshow Test               
+
+                                         p_or_lbw = 0        p_or_lbw = 1        p_or_lbw = 2
+                        Group  Total  Observed  Expected  Observed  Expected  Observed  Expected
+                        -----  -----  --------  --------  --------  --------  --------  --------
+                            1      6         5      2.88         1      2.71         0      0.41
+                            2      6         2      2.63         2      2.89         2      0.48
+                            3      6         2      2.45         2      3.01         2      0.54
+                            4      6         3      2.31         2      3.11         1      0.59
+                            5      6         0      2.16         6      3.19         0      0.65
+                            6      6         1      1.99         5      3.29         0      0.72
+                            7      6         3      1.91         2      3.33         1      0.76
+                            8      6         2      1.78         4      3.39         0      0.83
+                            9      6         2      1.66         4      3.43         0      0.90
+                           10      6         1      1.53         4      3.48         1      1.00
+
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square     DF  Pr > ChiSq
+                                        ----------  -----  ----------
+                                           24.4570     17      0.1075
+
+
+                                            Main Effects Stepwise Selection      08:17 Thursday, December 31, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.NCBIRTHS   
+                                      Response Variable          p_or_lbw        
+                                      Number of Response Levels  3               
+                                      Model                      cumulative logit
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                    Response Profile      
+
+                                              Ordered                Total
+                                                Value  p_or_lbw  Frequency
+
+                                                    1         0         21
+                                                    2         1         32
+                                                    3         2          7
+
+                           Probabilities modeled are cumulated over the lower Ordered Values.
+
+
+                                              Stepwise Selection Procedure
+
+
+                                                Class Level Information      
+
+                                                                    Design
+                                          Class     Value         Variables
+                                          --------  -----------  -----  -----
+                                          p_or_lbw  0                1      0
+                                                    1                0      1
+                                                    2                0      0
+                                   
+                                          marital   married          1       
+                                                    not married      0       
+                                   
+                                          habit     nonsmoker        1       
+                                                    smoker           0       
+                                   
+                                          whitemom  not white        1       
+                                                    white            0       
+                                   
+                                          gender    female           1       
+                                                    male             0       
+
+
+                                              Step  0. Intercept entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                   -2 Log L = 114.402
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 6.9729      6      0.3234
+
+
+                                            Step  1. Effect gender entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                    Score Test for the Proportional Odds Assumption
+
+                                    Chi-Square     DF  Pr > ChiSq
+                                    ----------  -----  ----------
+                                        2.3852      1      0.1225
+
+
+                                    Deviance and Pearson Goodness-of-Fit Statistics 
+
+                                    Criterion     Value     DF  Value/DF  Pr > ChiSq
+                                    ---------  --------  -----  --------  ----------
+                                    Deviance   110.1930    117    0.9418      0.6591
+                                    Pearson    129.4478    117    1.1064      0.2033
+
+                                             Number of unique profiles: 60
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          118.402     116.193
+                                            SC           122.590     122.476
+                                            -2 Log L     114.402     110.193
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      4.2086      1      0.0402
+                                    Score                 4.1814      1      0.0409
+                                    Wald                  3.9360      1      0.0473
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 2.9589      5      0.7063
+
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+
+                                             Summary of Stepwise Selection                       
+
+                                   Effect              Number       Score        Wald
+                        Step  Entered  Removed     DF      In  Chi-Square  Chi-Square  Pr > ChiSq
+                       -----  -------  -------  -----  ------  ----------  ----------  ----------
+                           1  gender                1       1      4.1814                  0.0409
+
+
+                                              Type 3 Analysis of Effects      
+
+                                                              Wald            
+                                         Effect     DF  Chi-Square  Pr > ChiSq
+                                         ------  -----  ----------  ----------
+                                         gender      1      3.9360      0.0473
+
+
+                                        Analysis of Maximum Likelihood Estimates              
+
+                                                              Standard        Wald            
+                          Parameter             DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                          ---------  ------  -----  --------  --------  ----------  ----------
+                          Intercept  0           1   -0.2095    0.3290      0.4055      0.5243
+                          Intercept  1           1    2.5860    0.5089     25.8242      <.0001
+                          gender     female      1   -1.0653    0.5370      3.9360      0.0473
+
+
+                                                  Odds Ratio Estimates               
+
+                                                             Point      95% Wald
+                                   Effect                 Estimate  Confidence Limits
+                                   ---------------------  --------  --------  -------
+                                   gender female vs male     0.345     0.120    0.987
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   36.9  Somers' D  0.231
+                             Percent Discordant   13.8  Gamma      0.456
+                             Percent Tied         49.3  Tau-a      0.136
+                             Pairs                1043  c          0.616
+
+
+                                         Interaction effects: cumulative logit   08:17 Thursday, December 31, 2026     3
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.NCBIRTHS   
+                                      Response Variable          p_or_lbw        
+                                      Number of Response Levels  3               
+                                      Model                      cumulative logit
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                    Response Profile      
+
+                                              Ordered                Total
+                                                Value  p_or_lbw  Frequency
+
+                                                    1         0         21
+                                                    2         1         32
+                                                    3         2          7
+
+                           Probabilities modeled are cumulated over the lower Ordered Values.
+
+
+                                             Backward Elimination Procedure
+
+
+                                                Class Level Information      
+
+                                                                    Design
+                                          Class     Value         Variables
+                                          --------  -----------  -----  -----
+                                          p_or_lbw  0                1      0
+                                                    1                0      1
+                                                    2                0      0
+                                   
+                                          marital   married          1       
+                                                    not married      0       
+                                   
+                                          habit     nonsmoker        1       
+                                                    smoker           0       
+                                   
+                                          whitemom  not white        1       
+                                                    white            0       
+                                   
+                                          gender    female           1       
+                                                    male             0       
+
+
+                                      Step  0. The following effects were entered:
+
+
+                                                  Intercept  V  W  V*W
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          118.402     128.885
+                                            SC           122.590     162.395
+                                            -2 Log L     114.402      96.885
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     17.5164     14      0.2297
+                                    Score                15.8760     14      0.3210
+                                    Wald                 13.3650     14      0.4980
+
+
+                                            Step  1. Effect V*W is removed:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          118.402     123.238
+                                            SC           122.590     139.993
+                                            -2 Log L     114.402     107.238
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      7.1635      6      0.3060
+                                    Score                 6.9729      6      0.3234
+                                    Wald                  6.5574      6      0.3637
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 9.8511      8      0.2756
+
+
+                                             Step  2. Effect W is removed:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          118.402     119.569
+                                            SC           122.590     132.135
+                                            -2 Log L     114.402     107.569
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      6.8326      4      0.1450
+                                    Score                 6.6246      4      0.1571
+                                    Wald                  6.2899      4      0.1785
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                10.1802     10      0.4248
+
+
+                                             Step  3. Effect V is removed:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                   -2 Log L = 114.402
+
+
+                                    Deviance and Pearson Goodness-of-Fit Statistics 
+
+                                    Criterion     Value     DF  Value/DF  Pr > ChiSq
+                                    ---------  --------  -----  --------  ----------
+                                    Deviance   114.4016    118    0.9695      0.5766
+                                    Pearson    120.0000    118    1.0169      0.4314
+
+                                             Number of unique profiles: 60
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                15.8760     14      0.3210
+
+
+                                            Summary of Backward Elimination           
+
+                                        Effect          Number        Wald
+                                  Step  Removed     DF      In  Chi-Square  Pr > ChiSq
+                                 -----  -------  -----  ------  ----------  ----------
+                                     1  V*W          8       2      8.7414      0.3646
+                                     2  W            2       1      0.3257      0.8497
+                                     3  V            4       0      6.2899      0.1785
+
+
+                                        Analysis of Maximum Likelihood Estimates           
+
+                                                           Standard        Wald            
+                             Parameter       DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                             -----------  -----  --------  --------  ----------  ----------
+                             Intercept 0      1   -0.6190    0.2707      5.2308      0.0222
+                             Intercept 1      1    2.0244    0.4022     25.3401      <.0001
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant    0.0  Somers' D  0.000
+                             Percent Discordant    0.0  Gamma          .
+                             Percent Tied        100.0  Tau-a      0.000
+                             Pairs                1043  c          0.500
+

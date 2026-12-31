@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_categorical_data_analysis",
+  "source_file": "categorical data analysis.sas",
+  "source_blob_sha": "952901ed53659ac5a70f83b5d560b741b7336ac0",
+  "source_commit": "0ca4c893ab8bd6decc9e08434488b8669b46a4d4",
+  "notes": "NC births categorical analysis: data prep, six SGPlot EDA charts, cumulative-logit PROC LOGISTIC main-effects (stepwise) and collection-effect backward models; ncbirths.txt replaced by 60 inline mock rows via datalines (dlm='|'); the two selection=score steps are not included."
+}
